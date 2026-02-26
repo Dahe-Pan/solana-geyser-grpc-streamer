@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package geyser;
+
+// The gRPC service for streaming Solana account updates
+service GeyserStreamer {
+    rpc SendAccountUpdate (AccountUpdate) returns (EmptyResponse);
+}
+
+// Data payload representing an Account Update
+message AccountUpdate {
+    bytes pubkey = 1;
+    bytes owner = 2;
+    uint64 lamports = 3;
+    bytes data = 4;
+    uint64 slot = 5;
+    bool is_startup = 6;
+}
+
+message EmptyResponse {}

@@ -1,0 +1,25 @@
+# Build outputs
+target/
+
+# Local validator runtime data
+.ledger/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Personal/local secret-like files
+.env
+.env.*
+id.json
+wallet*.json
+*keypair*.json
+
+# Private interview/reference notes (keep local only)
+DETAILED_INTERVIEW_GUIDE.md
+guide.md

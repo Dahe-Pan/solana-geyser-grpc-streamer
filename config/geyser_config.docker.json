@@ -1,0 +1,6 @@
+{
+    "libpath": "/workspace/target/release/libsolana_geyser_grpc_streamer.so",
+    "grpc_endpoint": "http://mock_grpc_receiver:50051",
+    "target_program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "channel_buffer_size": 100000
+}

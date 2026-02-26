@@ -1,0 +1,43 @@
+services:
+  # The builder container to compile our Geyser Plugin under network constraints
+  builder:
+    build: .
+    volumes:
+      - ./target:/usr/src/app/target
+    command: cargo build --release --locked
+
+  # Simulated Backend Database (Postgres)
+  postgres:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: solana
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: geyser
+    ports:
+      - "5432:5432"
+
+  # Simulated gRPC Receiver service (For local testing of the plugin)
+  # In a real environment, this would be a separate microservice ingesting the stream.
+  mock_grpc_receiver:
+    build:
+      context: .
+      dockerfile: mock_receiver/Dockerfile
+    ports:
+      - "50051:50051"
+
+  solana_validator:
+    image: solanalabs/solana:v1.18.26
+    entrypoint: ["solana-test-validator"]
+    depends_on:
+      - mock_grpc_receiver
+    volumes:
+      - ./:/workspace
+    working_dir: /workspace
+    command:
+      - "--reset"
+      - "--ledger"
+      - "/workspace/.ledger"
+      - "--bind-address"
+      - "0.0.0.0"
+      - "--geyser-plugin-config"
+      - "/workspace/config/geyser_config.docker.json"
